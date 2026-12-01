@@ -1,0 +1,70 @@
+{{ define "main" }}
+
+<div class="bg-secondary py-5">
+  <div class="p-2"></div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 order-2 order-lg-1"> 
+        <h2 class="mb-4">{{ .Title }}</h2> 
+        {{ partial "image.html" (dict "Src" .Params.Image "Alt" .Title "Class" `w-100 mb-2`) }}
+        <div class="mb-4">By <a class="text-dark fw-bold"
+            href="{{ `author/` | relLangURL }}{{ .Params.Author | urlize }}">{{ .Params.Author | title }}</a> / on
+          <strong class="text-dark">{{ .PublishDate.Format "02 Jan, 2006" }}</strong></div>
+        <div class="content">{{ .Content }}</div>
+
+        <!-- comments -->
+        {{ with site.Params.open_remark }}
+          {{ if .enable }}
+        <div class="mt-5">
+          <div
+            id="open-remark-container"
+            data-open-remark
+            data-site-key="{{ .site_key }}"
+          ></div>
+          <script>
+            (function () {
+              var container = document.getElementById("open-remark-container");
+              if (!container) return;
+              var loadScript = function () {
+                var script = document.createElement("script");
+                script.src = "{{ .embed_url }}";
+                script.async = true;
+                document.body.appendChild(script);
+              };
+              if ("IntersectionObserver" in window) {
+                var observer = new IntersectionObserver(function (entries, obs) {
+                  entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                      loadScript();
+                      obs.disconnect();
+                    }
+                  });
+                });
+                observer.observe(container);
+              } else {
+                loadScript();
+              }
+            })();
+          </script>
+            {{ if or (eq .site_key "") (eq .embed_url "") }}
+          <p class="text-center mb-5">
+            "site_key" and "embed_url" are required, otherwise comments won't load. <br /><a
+              href="https://github.com/zeon-studio/open-remark"
+              target="_blank"
+              >Get your site key from the OpenRemark dashboard</a
+            >
+          </p>
+            {{ end }}
+        </div>
+          {{ end }}
+        {{ end }}
+      </div>
+      {{ partial "components/blog-sidebar.html" . }}
+    </div>
+  </div>
+</section>
+
+{{ end }}

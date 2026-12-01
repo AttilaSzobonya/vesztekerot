@@ -1,0 +1,18 @@
+FROM mcr.microsoft.com/devcontainers/base:bookworm
+
+ARG HUGO_VERSION=0.163.3
+
+RUN set -eux \
+    && apt-get update \
+    && apt-get install --no-install-recommends -y ca-certificates curl \
+    && case "$(dpkg --print-architecture)" in \
+      amd64) hugo_arch=amd64 ;; \
+      arm64) hugo_arch=arm64 ;; \
+      *) echo "Unsupported architecture: $(dpkg --print-architecture)" >&2; exit 1 ;; \
+    esac \
+    && curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-${hugo_arch}.tar.gz" \
+      -o /tmp/hugo.tar.gz \
+    && tar -xzf /tmp/hugo.tar.gz -C /usr/local/bin hugo \
+    && rm /tmp/hugo.tar.gz \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*

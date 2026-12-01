@@ -1,0 +1,85 @@
+{{ "<!-- navigation -->" | safeHTML }}
+<header class="fixed-top navigation">
+  <div class="container">
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
+      <a class="navbar-brand" href="{{ site.BaseURL | relLangURL }}">  
+        {{ partial "logo.html" }}
+        </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-label="toggle navbar">
+        <i class="ti-close text-white"></i>
+        <i class="ti-align-right text-white"></i>
+      </button>
+
+      <div class="collapse navbar-collapse text-center" id="navigation">
+        <ul class="navbar-nav ms-auto">
+          {{ if not .IsHome }}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ site.BaseURL | relLangURL }}">{{i18n "home"}}</a>
+          </li>
+          {{ end }}
+          {{ range site.Menus.main }}
+          {{ if .HasChildren }}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              {{ .Name }}
+            </a>
+            <div class="dropdown-menu">
+              {{ range .Children }}
+              <a class="dropdown-item" href="{{ .URL | absLangURL }}">{{ .Name }}</a>
+              {{ end }}
+            </div>
+          </li>
+          {{ else }}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ .URL | absLangURL }}">{{ .Name }}</a>
+          </li>
+          {{ end }}
+          {{ end }}
+        </ul>
+
+        <!-- Language List -->
+        {{ if .IsTranslated }}
+        <select class="m-2 border-0" id="select-language" onchange="location = this.value;">
+          {{ $pageLang := .Page.Lang}}
+          {{ range .Page.AllTranslations }}
+          {{ $translation := .}}
+          {{ range hugo.Sites }}
+          {{ if eq $translation.Lang .Language.Lang }}
+          {{ $selected := false }}
+          {{ if eq $pageLang .Language.Lang}}
+          <option id="{{ $translation.Language }}" value="{{ $translation.Permalink }}" selected>{{ .Language.Label }}
+          </option>
+          {{ else }}
+          <option id="{{ $translation.Language }}" value="{{ $translation.Permalink }}">{{ .Language.Label }}</option>
+          {{ end }}
+          {{ end }}
+          {{ end }}
+          {{ end }}
+        </select>
+        {{ end }}
+
+        {{ if site.Params.search }}
+        {{ "<!-- search -->" | safeHTML }}
+        <div class="search px-4">
+          <button id="searchOpen" class="search-btn" aria-label="search button"><i class="ti-search"></i></button>
+          <div class="search-wrapper">
+            <form action="{{ `search`| relLangURL }}" class="h-100">
+              <input class="search-box px-4" id="search-query" name="s" type="search" placeholder="{{ i18n ` search_placeholder`}}">
+            </form>
+            <button id="searchClose" class="search-close"><i class="ti-close text-dark"></i></button>
+          </div>
+        </div>
+        {{ end }}
+
+        {{ if site.Params.navigation_button.enable }}
+        {{ "<!-- get start btn -->" | safeHTML }}
+        <a href="{{ site.Params.navigation_button.link | absLangURL }}"
+          class="btn btn-primary ms-lg-4">{{ site.Params.navigation_button.label }}</a>
+        {{ end }}
+      </div>
+    </nav>
+  </div>
+</header>
+{{ "<!-- /navigation -->" | safeHTML }}

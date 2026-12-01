@@ -1,0 +1,51 @@
+# main menu
+[[main]]
+name = "À propos"
+url = "about/"
+weight = 1
+
+[[main]]
+name = "Portefeuille"
+url = "portfolio/"
+weight = 2
+
+[[main]]
+weight = 3
+name = "Pages"
+
+
+[[main]]
+parent = "Pages"
+name = "Carrière"
+url = "career/"
+
+[[main]]
+parent = "Pages"
+name = "Blog"
+url = "blog/"
+
+[[main]]
+name = "Contacter"
+url = "contact/"
+weight = 4
+
+# footer menu
+[[footer]]
+name = "Dernières nouvelles"
+url = "blog/"
+weight = 1
+
+[[footer]]
+name = "À propos de nous"
+url = "about/"
+weight = 2
+
+[[footer]]
+name = "Notre service"
+url = "service"
+weight = 3
+
+[[footer]]
+name = "politique de confidentialité"
+url = "blog"
+weight = 4

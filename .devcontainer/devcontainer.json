@@ -1,0 +1,23 @@
+{
+  "name": "vesztekerot",
+  "build": {
+    "dockerfile": "Containerfile",
+    "context": "."
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/go:1": {
+      "version": "1.25.5"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "forwardPorts": [1313],
+  "portsAttributes": {
+    "1313": {
+      "label": "Hugo development server",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "corepack pnpm install --frozen-lockfile"
+}
