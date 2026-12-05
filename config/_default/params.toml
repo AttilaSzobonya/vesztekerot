@@ -9,25 +9,25 @@ logo_width = ""
 # if logo_webp set false, will not generate WEBP version of logo | default is true
 logo_webp = false
 # logo text will only show when logo is missing.
-logo_text = "vesztekerot"
+logo_text = "Vesztek erőt"
 
 # purgeCSS
 purge_css = true
 
-# OpenRemark comments
-[open_remark]
-enable = true
-site_key = "cmqnb3wd5000104kww7862ku4" # your site key from the OpenRemark dashboard
-embed_url = "https://open-remark.zeon.studio/embed.js"
-
 # Main Sections
-mainSections = ["blog"]
+mainSections = []
 
 # search
 search = true
 
 # contact form action
-contact_form_action = "#" # contact form works with [https://airform.io/] or [https://formspree.io]
+contact_form_action = ""
+
+# OpenRemark comments
+[open_remark]
+enable = false
+site_key = "cmqnb3wd5000104kww7862ku4" # your site key from the OpenRemark dashboard
+embed_url = "https://open-remark.zeon.studio/embed.js"
 
 # google tag manager, see https://developers.google.com/tag-manager/
 google_adsense = "" # example: ca-pub-xxxxxxxxxxxxxxxx
@@ -37,7 +37,7 @@ google_tag_manager = "" # example: G-XXXXXXXXXX
 custom_script = ""
 
 # copyright
-copyright = "Copyright by your company"
+copyright = "Vesztek erőt · Budapest 2027"
 theme_copyright = true
 
 # Preloader
@@ -48,59 +48,27 @@ preloader = "" # use jpg, png, svg or gif format.
 # Navigation button
 [navigation_button]
 enable = true
-label = "get a quote"
-link = "contact"
+label = "Regisztráció"
+link = "regisztracio/"
 
 # CTA 
 [cta]
 enable = true
-title = "Looking for First-Class PHP Developer?"
+title = "Az előzetes regisztráció mindhárom napra szükséges. A regisztráció hamarosan nyílik."
 button_enable = true
-button_label = "get a qoute"
-button_link = "contact/"
-
-# Clients Logo
-[[clients]] 
-logo = "images/clients-logo/clients-logo-1.png"
-
-[[clients]] 
-logo = "images/clients-logo/clients-logo-2.png"
-
-[[clients]] 
-logo = "images/clients-logo/clients-logo-3.png"
-
-[[clients]] 
-logo = "images/clients-logo/clients-logo-4.png"
-
-[[clients]] 
-logo = "images/clients-logo/clients-logo-5.png"
-
-[[clients]] 
-logo = "images/clients-logo/clients-logo-1.png"
-
-[[clients]] 
-logo = "images/clients-logo/clients-logo-2.png"
-
-[[clients]] 
-logo = "images/clients-logo/clients-logo-3.png"
-
-[[clients]] 
-logo = "images/clients-logo/clients-logo-4.png"
-
-[[clients]] 
-logo = "images/clients-logo/clients-logo-5.png" 
-
+button_label = "Regisztráció"
+button_link = "regisztracio/"
 
 # contact info
 [contact_info]
-address = "9567 Turner Trace Apt. BC C3G8A4"
-email = "info@redlab.com"
-mobile = "+211234565523" 
+address = ""
+email = ""
+mobile = ""
 
 
 # footer content
 [footer]
-content = "Lorem ipsum dolor amet consectetur adipisicing elit sed eiusm tempor incididunt ut labore dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamaboris nisi ut aliquip.exea commodo consequat."
+content = "2027. április 22–24. · Budapest"
 
 # Crisp Chat
 [crisp_chat]
@@ -110,10 +78,10 @@ enable = false
 
 # seo meta data for OpenGraph / Twitter Card
 [metadata]
-author = "Themefisher" 
-description = "This is meta description" 
+author = "Vesztek erőt szervezői"
+description = "Vesztek erőt – háromnapos keresztény találkozó Budapesten, 2027. április 22–24."
 image = "images/favicon.png" # this image will be used as fallback if a page has no image of its own
-keywords = ["Boilerplate", "Hugo", "Themefisher", "GetHugoThemes"] 
+keywords = ["Vesztek erőt", "Budapest", "keresztény találkozó"]
 
 # matomo tracking: see https://matomo.org/
 [matomo]
@@ -146,8 +114,8 @@ mastodon = "" # Your verification code
 
 # google map
 [google_map]
-enable = true
-embed_url = "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d193559.60513193885!2d-74.07513185946965!3d40.709896425630156!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbd!4v1677481601686!5m2!1sen!2sbd"
+enable = false
+embed_url = ""
 
 # cookies
 [cookies]
@@ -158,26 +126,8 @@ expire_days = 2
 
 ######################## sidebar widgets #########################
 [widgets]
-sidebar = ["categories", "tags", "recent-post"]
+sidebar = []
 # available widget : categories,tags,recent-post
 
 ############################# social site ########################
-[[social]]
-icon = "ti-facebook" # fontawesome icon pack : https://fontawesome.com/icons/
-link = "#" 
-title = "facebook" 
-
-[[social]]
-icon = "ti-twitter-alt" # fontawesome icon pack : https://fontawesome.com/icons/
-link = "#" 
-title = "twitter"   
-
-[[social]]
-icon = "ti-github" # fontawesome icon pack : https://fontawesome.com/icons/
-link = "#" 
-title = "github" 
-
-[[social]]
-icon = "ti-linkedin" # fontawesome icon pack : https://fontawesome.com/icons/
-link = "#" 
-title = "linkedin"
+social = []

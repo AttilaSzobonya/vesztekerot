@@ -1,7 +1,9 @@
 ######################## default configuration ####################
 baseURL = "/"
 theme = "redlab-hugo"
-title = "vesztekerot"
+title = "Vesztek erőt"
+defaultContentLanguage = "hu"
+defaultContentLanguageInSubdir = false
 # Default time zone for time stamps; use any valid tz database name: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List
 timeZone = "UTC"
 # post pagination
@@ -16,7 +18,7 @@ hasCJKLanguage = false #  If hasCJKLanguage true, auto-detect Chinese/Japanese/K
 ########################### Services #############################
 [services]
 [services.googleAnalytics]
-ID = 'G-MEASUREMENT_ID' # see https://gohugo.io/templates/internal/#configure-google-analytics
+ID = '' # see https://gohugo.io/templates/internal/#configure-google-analytics
 
 
 ############################# Build ##############################

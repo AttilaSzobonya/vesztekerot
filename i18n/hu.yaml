@@ -1,0 +1,35 @@
+- id: home
+  translation: Kezdőlap
+
+- id: about_us
+  translation: A találkozóról
+
+- id: our_company
+  translation: Oldalak
+
+- id: contact_us
+  translation: Kapcsolat
+
+- id: connect_with_us
+  translation: Kövess minket
+
+- id: keep_in_touch
+  translation: Kapcsolat
+
+- id: address
+  translation: Cím
+
+- id: email
+  translation: E-mail
+
+- id: mobile
+  translation: Telefon
+
+- id: client_slider_title
+  translation: Partnereink
+
+- id: search_placeholder
+  translation: Keresés...
+
+- id: search_button
+  translation: Keresés

@@ -1,14 +1,5 @@
-################ English language ##################
-[en]
-label = "En"
-locale = "en-us"
-contentDir = "content/english"
+[hu]
+label = "Magyar"
+locale = "hu-HU"
+contentDir = "content/hungarian"
 weight = 1
-
-
-################ French language ##################
-[fr]
-label = "Fr"
-locale = "fr-fr"
-contentDir = "content/french"
-weight = 2

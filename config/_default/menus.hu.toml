@@ -1,0 +1,44 @@
+[[main]]
+name = "A találkozóról"
+url = "a-talalkozorol/"
+weight = 1
+
+[[main]]
+name = "Program"
+url = "program/"
+weight = 2
+
+[[main]]
+name = "Gyakorlati tudnivalók"
+url = "gyakorlati-tudnivalok/"
+weight = 3
+
+[[main]]
+name = "GYIK"
+url = "gyik/"
+weight = 4
+
+[[main]]
+name = "Kapcsolat"
+url = "kapcsolat/"
+weight = 5
+
+[[footer]]
+name = "Program"
+url = "program/"
+weight = 1
+
+[[footer]]
+name = "Regisztráció"
+url = "regisztracio/"
+weight = 2
+
+[[footer]]
+name = "GYIK"
+url = "gyik/"
+weight = 3
+
+[[footer]]
+name = "Kapcsolat"
+url = "kapcsolat/"
+weight = 4
